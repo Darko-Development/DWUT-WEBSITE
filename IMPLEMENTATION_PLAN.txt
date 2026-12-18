@@ -1,39 +1,28 @@
-DWUT V11 PRODUCT WEBSITE — IMPLEMENTATION PLAN
+DWUT V11 BROWSER APPLICATION — IMPLEMENTATION PLAN
 
-Goal
-Build a polished, responsive, GitHub Pages-ready product website for DWUT V11 using the supplied V11 screenshot portfolio and documented product information. The site is a standalone DWUT product page; it is not the future cross-tool hub.
+GOAL
+Run the DWUT V11 main renderer directly from a static repository root.
 
-Source of truth
-- Uploaded DWUT-V11-ELECTRON source archive (local README.md, CHANGES-V11.md, package.json, bootstrap.ps1).
-- Generated V11 screenshot portfolio (64 genuine renderer/UI captures, grouped into main pages, tabs/sub-tools, running previews, utility windows).
-- Public repository: https://github.com/Darko-Development/Darkos-Windows-Utility-Tool-DWUT
-- Existing VirusTotal report link and IRM installer command from the supplied/project README.
+CURRENT LAYOUT
+- index.html loads the application shell.
+- css/ contains the application styles.
+- js/ contains the application shell and shared modules.
+- js/pages/ contains page modules.
+- fonts/ contains bundled font files.
+- mock-api.js supplies browser-only fixture data.
+- preview-bridge.js supplies preview integration.
+- boot-preview.js applies preview startup settings.
 
-Constraints / exclusions
-- Do not include GamingOverlay, DWUT Studio, or DWUT Clip Editor screenshots or interactive-preview modules.
-- Interactive preview is a safe browser-only UI demonstration. It must not claim to perform actual Windows maintenance or expose backend functionality.
-- Preserve the 64 existing portfolio screenshots, including separate utility-window screenshots in the gallery. Label running screenshots as demo-state captures.
-- No official EULA/LICENSE was found in the V11 source archive or public repo file search. Do not present invented legal text as the official EULA. Include a clear legal-status section and a draft for owner review, not active terms.
-- Release/download UI must query GitHub Releases at runtime; do not fabricate a current release or an asset. If no suitable release asset is published, show the Releases page and explain availability rather than linking to an unverified file.
-- VirusTotal report is the existing published hash, not proof that every future build is clean. Label accordingly.
+COMPLETED
+- [x] Restored the css/, js/, js/pages/, and fonts/ directory layout expected by index.html.
+- [x] Restored .github/workflows/deploy-pages.yml.
+- [x] Checked all JavaScript files with node --check.
+- [x] Verified every local HTML reference resolves.
+- [x] Served the application locally and checked representative CSS, JS, page, and font responses.
 
-Implementation steps
-1. Create project root, implementation plan, and handoff. [DONE]
-2. Copy and optimize the 64 screenshot assets; generate an index manifest and keep the four screenshot categories separated. [DONE]
-3. Build the responsive DWUT-themed landing page: hero, product summary, feature deep dives, all-page navigation, screenshot gallery, install/download, release status, VirusTotal and legal information, FAQ, footer. [DONE]
-4. Build a safe interactive main-app preview: 14 main app destinations, screenshot-backed page states and relevant sub-tabs, demo-only workflow feedback. Exclude Task Manager, GamingOverlay, DWUT Studio and DWUT Clip Editor from the preview. [DONE]
-5. Add GitHub Releases auto-discovery, IRM command copy, screenshot search/filter/lightbox, mobile navigation, and accessibility affordances. [DONE]
-6. Add GitHub Pages deployment workflow, setup/README instructions, legal status and EULA draft clearly marked pending owner approval. [DONE]
-7. Validate asset counts, internal links, JSON, HTML/CSS/JS syntax, responsive layout and preview interactions; package a ZIP. [IN PROGRESS — tests passed; final archive packaging/verification remains]
+SAFETY
+The browser backend is fixture-only. It must not execute host-changing commands or access Windows APIs.
 
-Verification status
-- Existing IMPLEMENTATION_PLAN and handoff files were not found in local V11 archive or public repository search; this plan was created before website code.
-- Source inspection complete for local README.md, CHANGES-V11.md and package.json.
-- 64 gallery screenshots present across four categories: 14 main pages, 37 tabs/sub-tools, 2 demo-state previews, 11 utility-window captures. One additional contact-sheet image is included as a convenience asset.
-- All 64 manifest image references resolve to files; no duplicate HTML IDs; all local static href/src references resolve.
-- `node --check` passed for `assets/js/app.js` and `assets/js/gallery-data.js`.
-- Browser interaction checks passed for 14-page navigation, tab switching, gallery filtering (including 2 running previews), lightbox open/close, demo modal, and mocked GitHub Releases behavior both with a ZIP asset and with no published release.
-- Mobile layout checked at 390×844: no horizontal overflow; mobile navigation opens.
-- GitHub Release auto-discovery is implemented and tested against mocked API responses, not against a guaranteed live release asset. The website correctly falls back to the Releases page if no suitable published ZIP is present.
-- Not yet done: no commit/push to GitHub, no repository creation, and no live GitHub Pages deployment. The archive is prepared for the owner to publish in a dedicated website repository.
-- Legal: no official EULA supplied; draft is explicitly marked pending owner approval and must not be represented as active terms.
+REMAINING
+- [ ] Perform final visual/runtime interaction testing in Chrome or Edge.
+- [ ] Push the verified repository and confirm the GitHub Pages deployment.

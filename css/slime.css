@@ -1,0 +1,53 @@
+/* Copyright © 2026 Darko / Darko.Dev */
+/* The slime mascot.  Its body is mixed from the theme accent in js/slime.js, so it always matches the selected theme.  No glow. */
+
+.slime { --sz: 96px; position: relative; display: inline-block; width: var(--sz); height: calc(var(--sz) * .69); flex: none; pointer-events: none; }
+.slime .sl-shadow { position: absolute; left: 8%; right: 8%; bottom: -8%; height: 13%; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, .34), transparent); }
+.slime .sl-breath { position: absolute; inset: 0; transform-origin: 50% 100%; animation: slBreathe 2.9s ease-in-out infinite; }
+.slime .sl-squash { position: absolute; inset: 0; transform-origin: 50% 100%; will-change: transform; }
+.slime .sl-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+.slime .sl-eyes { transform-box: fill-box; transform-origin: 50% 50%; transition: transform .09s ease; }
+.slime.blink .sl-eyes { transform: scaleY(.1); }
+.slime.asleep .sl-eyes { transform: scaleY(.1); }
+.slime.asleep .sl-breath { animation-duration: 4.6s; }
+.slime .sl-gloss { animation: slGloss 4.2s ease-in-out infinite; }
+@keyframes slBreathe { 0%, 100% { transform: scale(1, 1) } 50% { transform: scale(1.028, .962) } }
+@keyframes slGloss { 0%, 100% { opacity: .82 } 50% { opacity: 1 } }
+
+.slime-rider { position: absolute; left: 0; top: 0; z-index: 6; pointer-events: none; transform-origin: 50% 100%; will-change: transform; }
+.slime-rider.sl-shake .slime { animation: slShake .5s ease; }
+@keyframes slShake { 0%, 100% { transform: translateX(0) } 15% { transform: translateX(-7px) rotate(-4deg) } 35% { transform: translateX(7px) rotate(4deg) } 55% { transform: translateX(-5px) } 75% { transform: translateX(4px) } }
+
+/* number / word that pops up BESIDE the slime (never on it) */
+.sl-chip { position: absolute; z-index: 8; pointer-events: none; transform: translate(-50%, -50%); padding: 3px 11px; border-radius: 4px; font-weight: 800; font-size: max(9px, calc(12.5px*var(--fs))); font-family: var(--hud); letter-spacing: .5px;
+  color: var(--accent_text); background: color-mix(in srgb, var(--accent) 88%, #000); border: 1px solid color-mix(in srgb, var(--accent) 50%, #fff); white-space: nowrap;
+  clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+  animation: slChip 1.5s cubic-bezier(.2, .8, .2, 1) both; transition: opacity .14s; }
+.sl-chip.bad { background: var(--error); border-color: color-mix(in srgb, var(--error) 50%, #fff); color: #fff; }
+.sl-chip.gone { opacity: 0 !important; animation-play-state: paused; }
+@keyframes slChip { 0% { opacity: 0; transform: translate(-50%, -30%) scale(.3) rotate(var(--rz, 0deg)) } 14% { opacity: 1; transform: translate(-50%, -50%) scale(1.2) rotate(var(--rz, 0deg)) } 26% { transform: translate(-50%, -50%) scale(1) rotate(var(--rz, 0deg)) }
+  80% { opacity: 1; transform: translate(-50%, -62%) scale(1) rotate(var(--rz, 0deg)) } 100% { opacity: 0; transform: translate(-50%, -80%) scale(.9) rotate(var(--rz, 0deg)) } }
+
+.sl-spark { position: absolute; width: var(--s, 5px); height: var(--s, 5px); margin: calc(var(--s, 5px) / -2) 0 0 calc(var(--s, 5px) / -2); border-radius: 50%; background: var(--c, var(--accent)); pointer-events: none; z-index: 9; animation: slSpark .85s cubic-bezier(.1, .7, .3, 1) both; }
+@keyframes slSpark { from { transform: translate(0, 0) scale(1); opacity: 1 } to { transform: translate(var(--dx), var(--dy)) scale(.1); opacity: 0 } }
+
+/* tiny flat slime used instead of spinning circles */
+.slime-mini { display: inline-block; width: 26px; height: 19px; flex: none; background: var(--slime-sprite) center / contain no-repeat; transform-origin: 50% 100%; animation: slMini .8s ease-in-out infinite; }
+@keyframes slMini { 0%, 100% { transform: translateY(0) scale(1.1, .88) } 45% { transform: translateY(-6px) scale(.9, 1.14) } 70% { transform: translateY(-2px) scale(1, 1) } }
+
+/* indeterminate progress bars: the slime rides along and hops (the bar itself keeps its moving light) */
+/* the fill sweeps in from -30% and out to 100%: clip it to the bar sideways; only the slime on top may stick out (vertically) */
+.pbar.indet { position: relative; overflow-x: clip; overflow-y: visible; }
+.pbar.indet > i { border-radius: inherit; }
+.pbar.indet::after { content: ''; position: absolute; left: 0; bottom: calc(100% - 3px); width: 28px; height: 20px; background: var(--slime-sprite) center / contain no-repeat; pointer-events: none; transform-origin: 50% 100%;
+  animation: slRide 2.4s linear infinite, slMini .6s ease-in-out infinite; }
+@keyframes slRide { from { left: -28px } to { left: 100% } }
+
+/* splash */
+.slime-splash { position: absolute; left: 50%; z-index: 3; transform: translateX(-50%); }
+.slime-splash .slime { animation: slSplash 1.15s cubic-bezier(.3, .6, .4, 1) infinite; transform-origin: 50% 100%; }
+@keyframes slSplash { 0%, 100% { transform: translateY(0) scale(1.12, .86) } 12% { transform: translateY(0) scale(1.18, .8) } 48% { transform: translateY(-34px) scale(.9, 1.14) } 82% { transform: translateY(0) scale(1.1, .88) } }
+
+/* the mascot layer: one slime that lives on the dashboard core, the nav bar, and hops between them */
+#mascot { position: absolute; inset: 0; z-index: 40; pointer-events: none; overflow: hidden; transition: opacity .3s; }
+#mascot.away { opacity: 0; }

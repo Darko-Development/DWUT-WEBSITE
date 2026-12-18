@@ -1,0 +1,45 @@
+/* Copyright © 2026 Darko / Darko.Dev */
+/* Hover / press stability layer (loaded last).
+   Problem fixed: hover effects that MOVE or SHRINK the element under the cursor (lift 1-2px, slide sideways, scale down on press)
+   push the element out from under the pointer at its edge -> :hover turns off -> it moves back -> :hover turns on -> endless flicker.
+   Rule used here: the hit area never moves.  Each effect keeps its glow / colour / highlight; movement is either dropped or done by
+   an inner layer that is NOT the hover target. */
+
+/* buttons + tabs: no lift, no shrink on press (press = darker + inset shadow instead) */
+.btn:hover:not(:disabled), .btn.tab:hover:not(.active), .btn:active:not(:disabled), .btn-ghost:hover:not(:disabled) { transform: none !important; }
+.btn:active:not(:disabled) { filter: brightness(.86); }
+.btn { transition: background .18s, color .18s, border-color .18s, box-shadow .2s, filter .15s; }
+.btn.tab { transition: background .18s, color .18s, box-shadow .2s, filter .15s; }
+
+/* tiles / rows: keep the glow, drop the nudge */
+.nm-tile:hover, .vp-opt:hover, .hl-man:hover, .bios-tile:hover, .tw-tile:hover, .app-tile:hover, .gp-row:hover { transform: none !important; }
+.menu-pop div:hover { transform: none !important; box-shadow: inset 3px 0 0 var(--accent); }
+.dk-brand:hover { transform: none !important; }
+.dk-slime-ico:hover { transform: scale(1.22) !important; }
+
+/* hub tiles: the tile stays put, its contents slide */
+.hub-col.l .hub-tile:hover, .hub-col.r .hub-tile:hover, .btn.tab.hub-tile:hover:not(:disabled), .btn.tab.hub-tile.active, .hub-tile:active { transform: none !important; }
+.hub-tile > * { transition: translate .22s cubic-bezier(.2, .8, .2, 1); }
+.hub-col.l .hub-tile:hover > *, .btn.tab.hub-tile:hover > * { translate: 6px 0; }
+.hub-col.r .hub-tile:hover > * { translate: -6px 0; }
+.btn.tab.hub-tile.active > * { translate: 8px 0; }
+.hub-tile:active { filter: brightness(.88); }
+
+/* sliders: the thumb never changes size while hovered / dragged (it used to scale 1.08 -> .97 under the cursor) */
+input[type=range]:hover::-webkit-slider-thumb, input[type=range].slider:hover::-webkit-slider-thumb,
+input[type=range]:active::-webkit-slider-thumb, input[type=range].slider:active::-webkit-slider-thumb { transform: none !important; }
+input[type=range]::-webkit-slider-thumb, input[type=range].slider::-webkit-slider-thumb { transition: filter .15s, box-shadow .15s !important; }
+input[type=range], input[type=range].slider { touch-action: none; }
+
+/* ── lighter glass: the frosted blur behind every card is recomputed each frame over the animated background.
+      Same look (still frosted), smaller radius and no extra saturation pass = much less GPU work. ── */
+.card, .frame-card { -webkit-backdrop-filter: blur(11px) !important; backdrop-filter: blur(11px) !important; }
+#sidebar, #dock { -webkit-backdrop-filter: blur(12px) !important; backdrop-filter: blur(12px) !important; }
+
+/* ── smoother motion ─────────────────────────────────────────────────────────────────────────────────────── */
+/* changing an animation's DURATION while it runs makes it jump; brighten the LED instead of speeding it up */
+.hub-tile:hover .ht-led { animation-duration: 2.4s !important; filter: brightness(1.7); }
+/* nothing reacts faster than ~100 ms (press / hover feedback that short reads as a glitch, not as feedback) */
+.btn:active:not(:disabled), .hub-tile:active { transition-duration: .1s !important; }
+/* bobbing / spinning decorations run on the compositor only */
+.hub-tile, .core-svg { backface-visibility: hidden; }
