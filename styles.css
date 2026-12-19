@@ -189,7 +189,6 @@ body.preview-expanded::after{content:"";position:fixed;inset:0;background:rgba(0
 .dwut-live-frame.is-expanded .preview-close-button{display:flex}
 .dwut-live-frame.is-expanded .dwut-live-status{margin-left:auto}
 @media(max-width:700px){.dwut-live-frame.is-expanded .preview-close-button{flex-basis:28px;width:28px;height:28px}.dwut-live-frame.is-expanded .dwut-live-brand strong{font-size:11px}}
-/* Keep each marquee cycle at least one full viewport wide so the strip never
-   exposes empty space while it is animating. */
-.ticker-track{min-width:100%}
-.ticker-group{min-width:100vw;justify-content:space-around;padding:0 35px}
+/* Make each animation cycle exactly one viewport wide. */
+.ticker-track{min-width:200vw}
+.ticker-group{width:100vw;min-width:100vw;flex:0 0 100vw;justify-content:space-evenly;gap:clamp(4px,1.8vw,35px);padding-inline:clamp(12px,3vw,35px)}
