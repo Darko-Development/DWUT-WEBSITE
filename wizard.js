@@ -49,6 +49,8 @@ opts = opts || {};
       h('div', { class: 'foot' }, Btn('Back', { variant: 'ghost', w: 90, onclick: () => close('back') }), h('div', { class: 'grow' }), Btn('Cancel', { variant: 'ghost', w: 90, onclick: () => close(null) }), next));
   });
 }
+
+
 function wzRunJob(title, start, ev) {
 ev = ev || 'usb';
   return Modal.custom((close) => {
@@ -90,3 +92,4 @@ ev = ev || 'usb';
       h('div', { class: 'f10 c-warn', text: 'Do not unplug the stick or close DWUT until this finishes.', style: 'margin-top:10px' }), h('div', { class: 'foot' }, copyBtn, h('div', { class: 'grow' }), cancel, closeBtn));
   });
 }
+

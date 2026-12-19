@@ -245,7 +245,7 @@ Pages.register('cleaner', () => {
   const scroll = { append(...nodes) { /* build() order: banner, quickActions, light, deep, quickCard, phaseCard, progCard, logCard, advHolder */
     const [banner, qa, light, deep, qc, ph, pg, lgc, adv2] = nodes;
     panes.Clean.append(banner, qa, light, deep); panes.Customize.append(qc); panes.Progress.append(ph, pg, lgc); panes.Advanced.append(adv2);
-    banner.style.gridColumn = '1 / -1';
+    banner.style.gridColumn = '1 / -1'; 
     [startLight, startDeep, quickClean, quickRepair].forEach((b) => b && b.addEventListener('click', () => setTimeout(() => showSection('Progress'), 50)));
     showSection('Clean'); } };
   const osBadge = h('span', { class: 'f10 b c-acc', style: 'background:var(--bg_card);border-radius:4px;padding:3px 8px;margin-left:12px' });

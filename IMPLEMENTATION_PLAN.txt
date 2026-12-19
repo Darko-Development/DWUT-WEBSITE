@@ -1,28 +1,70 @@
-DWUT V11 BROWSER APPLICATION — IMPLEMENTATION PLAN
+DWUT V11 PRODUCT SITE + EXACT MAIN-RENDERER PREVIEW
 
 GOAL
-Run the DWUT V11 main renderer directly from a static repository root.
+Deliver a professional DWUT V11 product website and replace the prior screenshot-only app preview with the actual V11 Electron main renderer and original animated slime mascot. Backend operations are browser-only simulations.
 
-CURRENT LAYOUT
-- index.html loads the application shell.
-- css/ contains the application styles.
-- js/ contains the application shell and shared modules.
-- js/pages/ contains page modules.
-- fonts/ contains bundled font files.
-- mock-api.js supplies browser-only fixture data.
-- preview-bridge.js supplies preview integration.
-- boot-preview.js applies preview startup settings.
+USER REQUIREMENTS
+- Match the real V11 default dark theme and application UI: layout, typography, navigation, controls, tabs, cards, dialogs and spacing.
+- Make the preview feel like the actual utility tool, not a separate generic mock.
+- Use the exact Slime mascot implementation from the app in the site and preview.
+- Include the main app's pages and safe interactive example workflows.
+- Exclude GamingOverlay, DWUT Studio, DWUT Clip Editor from the interactive preview. Task Manager and standalone windows are not part of the preview.
+- Preserve the product site, 64 screenshots, feature explanations, GitHub links, live release lookup, download fallback, IRM command, VirusTotal reference, legal disclosure, FAQ and Pages deployment workflow.
+- Keep any Windows/system-changing operation simulated only.
 
-COMPLETED
-- [x] Restored the css/, js/, js/pages/, and fonts/ directory layout expected by index.html.
-- [x] Restored .github/workflows/deploy-pages.yml.
-- [x] Checked all JavaScript files with node --check.
-- [x] Verified every local HTML reference resolves.
-- [x] Served the application locally and checked representative CSS, JS, page, and font responses.
+PLAN CHECK
+- Checked website package first; its IMPLEMENTATION_PLAN.txt and handoff.md existed and were read/continued.
+- Checked the uploaded V11 source root before changes; no implementation plan or handoff existed, so created them at the source root before modifying the website copy.
 
-SAFETY
-The browser backend is fixture-only. It must not execute host-changing commands or access Windows APIs.
+IMPLEMENTATION LOG
+- [x] Inspect V11 package version, main renderer entry, theme, default navigation and mascot source.
+- [x] Copy the actual renderer HTML/CSS/JS/page modules/fonts/local assets into the website bundle.
+- [x] Exclude standalone editor/studio/overlay/task-manager window entry points from the iframe. Do not embed those windows.
+- [x] Preserve and use the original renderer Slime.create() implementation and slime.css in site branding.
+- [x] Replace screenshot-only preview with iframe loading the actual main renderer source.
+- [x] Implement browser-only mock Electron/preload bridge with fixture telemetry and sample workflow events.
+- [x] Match fixture data shapes for Health, Cleaner, Debloat, USB Flasher, VM Builder, Storage and Disk Manager; actions remain safe no-ops / simulated events.
+- [x] Retain screenshot gallery, release updater lookup, IRM installer text, VirusTotal reference, legal status and deployment workflow.
+- [x] Correct site copy to distinguish 13 default nav destinations from 14 main-page screenshot captures (the Proxy module is hidden by source SHOW_PROXY=false).
+- [ ] Browser visual/runtime test on Chrome or Edge (blocked by container browser policy; must run on owner PC before publication).
+- [x] Static syntax and asset validation (re-run final command before packaging).
+- [x] Update README, implementation plan and handoff.
+- [ ] Commit/push to the chosen website repo and configure GitHub Pages (not done; owner action required).
 
-REMAINING
-- [ ] Perform final visual/runtime interaction testing in Chrome or Edge.
-- [ ] Push the verified repository and confirm the GitHub Pages deployment.
+SAFETY / ACCURACY
+- Do not call the mock preview live Windows telemetry. All system values are illustrative fixtures.
+- Never execute Windows commands from the browser mock. USB, disk, VM, VPN, proxy, cleanup, registry, repair, settings, driver and restart actions remain simulated.
+- The uploaded V11 package initially declared `license: UNLICENSED` and did not include an EULA. Per the owner’s direction, this website package now carries the custom DWUT Non-Commercial, No-Rebranding License (DWUT-NC-1.0). It is not GNU GPL-3.0 and not OSI-approved Open Source. The actual app repository has not yet been changed; its LICENSE must be added before a new app release is made under these terms.
+
+VERIFICATION LIMITATION
+The container browser rejected both local HTTP and file URL navigation with ERR_BLOCKED_BY_ADMINISTRATOR. JavaScript parsing/static asset checks are possible; browser runtime and actual UI appearance must be verified in Chrome/Edge on Windows before public release.
+
+HANDOFF
+See handoff.md for exact source paths, architecture, exclusions, tests, limitations and remaining publishing steps.
+
+
+SECOND PHASE — PRODUCT-PAGE POLISH + OWNER-SELECTED LICENSE
+- [x] Shrink the embedded app preview to a compact 520px desktop / 430px mobile viewport.
+- [x] Add a full-screen expand/close control while preserving the same original renderer iframe and state.
+- [x] Add eight detailed feature/workflow explainers with relevant V11 product screenshots.
+- [x] Preserve the full 64-image gallery, filters, search and lightbox.
+- [x] Replace the temporary legal disclosure with owner-directed DWUT-NC-1.0 terms and a dedicated formatted license page.
+- [x] Add root LICENSE, LICENSE-DWUT-NC-1.0.md and legal/EULA.md copies.
+- [x] Clearly classify DWUT-NC-1.0 as custom/source-available, not GPL and not OSI-approved Open Source; state that third-party component licenses remain independent.
+- [x] Update FAQs, navigation, footer, README and handoff.
+- [x] Re-run JS syntax, local asset, duplicate ID and 64-gallery-image checks.
+- [ ] Browser visual/runtime verification on Chrome/Edge; container browser policy blocked local navigation in prior tests.
+- [ ] Copy the approved LICENSE and third-party notices into the actual DWUT application repository before publishing a release under the custom terms.
+- [ ] Create/publish separate website repository and enable GitHub Pages; not performed.
+
+LICENSE DECISION
+The owner requires copies and forks to keep the DWUT name and prohibits commercial use/profit. GPL-3.0 does not impose those restrictions and permits commercial redistribution under GPL terms, so it is not the right license for those requirements. DWUT-NC-1.0 is the separate custom license drafted for the requested policy. Legal review and third-party component review are still recommended before app-repository publication.
+
+FINAL VALIDATION — 2026-12-18
+- [x] `node --check` passed for every shipped JavaScript file (website + copied renderer + mock bridge + bundled xterm scripts).
+- [x] Parent and license HTML parsed; 39 and 17 local references respectively, zero missing local assets, zero duplicate IDs.
+- [x] Gallery data resolves to exactly 64 screenshots; all 64 image files exist.
+- [x] LICENSE, LICENSE-DWUT-NC-1.0.md and legal/EULA.md are byte-identical.
+- [x] Preview expansion has both a dedicated close control inside the overlay and Escape-key close handling.
+- [x] ZIP archive integrity check passed.
+- [ ] Chrome/Edge live browser testing remains owner-side; previous container browser restrictions prevented visual/runtime testing.
