@@ -2,7 +2,7 @@
 
 **License identifier:** `LicenseRef-DWUT-NC-1.0`
 **Version:** 1.0
-**Effective date:** December 18, 2026
+**Effective date:** January 1, 2026
 **Copyright:** © 2026 Darko / Darko.Dev
 **Official project repository:** <https://github.com/Darko-Development/Darkos-Windows-Utility-Tool-DWUT>
 
